@@ -1,0 +1,8 @@
+{
+  "comment": "Valeurs mesurees sur l'export Overpass horodate 2026-11-14T13:36:27Z. Les comptes ne sont verifies strictement QUE si le sha256 du brut present est identique ; sinon seules des proprietes structurelles sont testees.",
+  "raw_sha256": "a23a21455e662e4c25fa41c77132013c313737b8feeb61d497e2135f3798cc7d",
+  "final_sha256_informational": "1438055694565da5971bcc6809a6e7231483f424c3c5b81b81ccc41ddcbb12ac",
+  "buildings": 3885, "roads": 911, "places": 3610,
+  "osm_types": {"node": 3599, "way": 11},
+  "categories": {"transport": 256, "pharmacy": 25, "shop": 1844, "other": 586, "fuel": 16, "restaurant": 807, "school": 76}
+}

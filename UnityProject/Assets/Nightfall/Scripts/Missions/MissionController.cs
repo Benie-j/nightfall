@@ -61,8 +61,9 @@ namespace Nightfall.Missions
             bool low = QualityProfile.UseLowProfile;
             Vector3 startPos;
             float startYaw = 0f;
-            if (def.Number == 1 && OsmWorld.Available)
+            if (def.Number == 1)
             {
+                // null si le fichier est absent ou invalide : on retombe alors sur CityGenerator (else ci-dessous).
                 osm = OsmWorld.Create(transform);
             }
             if (osm != null)

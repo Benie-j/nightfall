@@ -1,2 +1,14 @@
 .godot/
 build/
+# --- Nightfall Unity / phase 1 Yopougon ---
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Obj/
+UnityProject/Logs/
+UnityProject/UserSettings/
+data/_previous/
+data/yopougon_siporex_ficgayo.json
+data/*.tmp
+UnityProject/Assets/Nightfall/Resources/Data/*.tmp
+*.nightfall-new
+__pycache__/

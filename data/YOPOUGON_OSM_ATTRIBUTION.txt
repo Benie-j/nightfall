@@ -1,0 +1,12 @@
+NIGHTFALL - DONNEES GEOGRAPHIQUES YOPOUGON
+Zone : Siporex - Ficgayo, Yopougon, Abidjan
+Source : OpenStreetMap
+Licence : Open Database License (ODbL)
+Attribution obligatoire : © OpenStreetMap contributors
+Bounding box : 5.34000,-4.08300,5.36000,-4.06000
+
+Fichier brut : yopougon_siporex_ficgayo_overpass_raw.json
+
+Ces données sont des données géographiques OSM.
+Elles ne constituent pas des modèles 3D détaillés.
+La conversion au format Unity doit être effectuée séparément.

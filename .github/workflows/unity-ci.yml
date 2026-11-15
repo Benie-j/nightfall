@@ -1,6 +1,6 @@
 name: Unity - verification et tests
 
-# Lancement manuel uniquement.
+# static-check : sur push (chemins ci-dessous) et manuel. unity-tests : manuel uniquement (licence Unity requise).
 on:
   push:
     paths:
@@ -8,7 +8,11 @@ on:
       - 'tools/check_csharp_static.py'
       - 'tools/verify_unity_project.py'
       - 'tools/osm_to_unity.py'
-      - 'tools/tests/test_osm_to_unity.py'
+      - 'tools/build_yopougon_map.py'
+      - 'tools/fetch_osm_yopougon.py'
+      - 'tools/validate_yopougon_unity.py'
+      - 'tools/run_yopougon_pipeline.sh'
+      - 'tools/tests/**'
       - '.github/workflows/unity-ci.yml'
       - '.github/workflows/unity-android.yml'
   workflow_dispatch:
@@ -25,7 +29,16 @@ jobs:
       - run: pip install pyyaml
       - run: python3 tools/check_csharp_static.py UnityProject/Assets
       - run: python3 tools/verify_unity_project.py UnityProject
-      - run: python3 tools/tests/test_osm_to_unity.py
+      - name: Tests Python (convertisseur, validateur, extraction)
+        run: python3 -m unittest discover -s tools/tests -v
+      - name: Validation de la carte Yopougon (si presente)
+        run: |
+          f=UnityProject/Assets/Nightfall/Resources/Data/yopougon_unity.json
+          if [ -f "$f" ]; then
+            python3 tools/validate_yopougon_unity.py "$f"
+          else
+            echo "::warning::$f absent : la mission 1 utilisera le decor procedural CityGenerator"
+          fi
       - name: JSON de campagne valides
         run: |
           python3 - <<'PY'
